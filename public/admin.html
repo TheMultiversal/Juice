@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Visitor Analytics | Juice Admin</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#17243b;background:#f2f5fa}*{box-sizing:border-box}body{margin:0}header{background:#102a52;color:white;padding:26px max(24px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center}header a{color:#c8dcff}h1{font-size:1.5rem;margin:4px 0}h2{font-size:1.1rem;margin:0 0 18px}.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#a5c5f5}main{max-width:1168px;margin:32px auto;padding:0 24px}section{background:white;border:1px solid #dce4ef;border-radius:14px;padding:24px;margin:20px 0}.login{max-width:450px;margin:70px auto}label{display:block;margin:18px 0 8px}input{width:100%;padding:13px;border:1px solid #9baac0;border-radius:7px;font:inherit}button{border:0;background:#145cbd;color:white;padding:11px 18px;border-radius:7px;cursor:pointer;font:inherit}button:disabled{opacity:.5}button.secondary{background:#e8eff9;color:#184c91}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.toolbar p{flex:1}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}.card{background:white;border:1px solid #dce4ef;border-radius:12px;padding:22px}.card strong{display:block;font-size:2rem;color:#123d78;margin:8px 0}.muted{color:#5d6e85;font-size:.9rem;line-height:1.65}.error{color:#b42318;min-height:24px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #e5eaf1}th{color:#52627a;font-weight:600}td.bar-cell{min-width:160px}.bar{height:8px;background:#2472d4;border-radius:8px}.empty{color:#65748a;text-align:center;padding:28px}.status{font-size:.85rem;color:#63738a}a{color:#145cbd}[hidden]{display:none!important}@media(max-width:500px){header{padding:20px;align-items:flex-start}main{padding:0 15px}section{padding:18px}.card strong{font-size:1.65rem}}
+  </style>
+</head>
+<body>
+  <header><div><div class="eyebrow">Juice / Administration</div><h1>Visitor analytics</h1></div><a href="/">Back to site</a></header>
+  <main>
+    <section id="login-section" class="login">
+      <h2>Sign in to your dashboard</h2><p class="muted">Measured traffic only. The public counter's simulated baseline is never included here.</p>
+      <form id="login-form"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required><p><button id="login-button">Sign in</button></p></form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+    <div id="dashboard" hidden>
+      <p id="storage-warning" class="error" hidden>Analytics storage is temporary. Connect persistent storage before relying on totals across deployments.</p>
+      <div class="toolbar"><p class="muted" id="since"></p><button id="refresh" class="secondary">Refresh</button><button id="logout" class="secondary">Sign out</button></div>
+      <p id="dashboard-error" class="error" role="alert"></p>
+      <div class="cards" id="cards"></div>
+      <section><h2>Daily traffic · UTC</h2><p class="muted">Most recent 30 days with recorded activity.</p><div class="table-wrap"><table><thead><tr><th>Date</th><th>Unique browsers</th><th>Visits</th><th>Page views</th><th>Activity</th></tr></thead><tbody id="daily"></tbody></table></div></section>
+      <section><h2>Most viewed pages</h2><div class="table-wrap"><table><thead><tr><th>Page</th><th>Page views</th></tr></thead><tbody id="pages"></tbody></table></div></section>
+      <section><h2>How these numbers work</h2><p class="muted">Active visitors are distinct browser cookies seen in the last five minutes. A visit starts after 30 minutes of inactivity. Unique browsers are an estimate of visitors: different devices or cleared cookies count separately. Reloading a page adds a page view; background heartbeats and other tabs do not inflate the active visitor count. Known crawler user agents and this admin page are excluded. No IP addresses, names, email addresses, or query strings are stored. Browser blocking, disabled JavaScript, and undetected automated traffic can affect the totals.</p><p class="muted">The public activity display retains its simulated baseline and uses the measured active count whenever that is higher. All figures in this dashboard come exclusively from tracking.</p><p class="status" id="updated" aria-live="polite"></p></section>
+    </div>
+  </main><script src="/admin.js"></script>
+</body></html>

@@ -195,7 +195,7 @@
       <div class="hero-stat"><span class="num" id="stat-people">...</span><span class="label">People</span></div>
       <div class="hero-stat"><span class="num" id="stat-connections">...</span><span class="label">Connections</span></div>
       <div class="hero-stat"><span class="num" id="stat-categories">...</span><span class="label">Categories</span></div>
-      <div class="hero-stat"><span class="num" id="stat-users">...</span><span class="label">Current Site Visitors</span></div>
+      <div class="hero-stat" title="Simulated baseline or measured active browsers, whichever is higher."><span class="num" id="stat-users">...</span><span class="label">Visitor Activity<br><small>Simulated baseline + live traffic</small></span></div>
     </div>
     <div class="quick-search">
       <input type="text" id="hero-search" placeholder="Search organizations, people, connections..." />
@@ -317,6 +317,13 @@
       // doesn't feel frozen between deterministic ticks
       var localDrift = 0;
       var displayed = getBase(Date.now());
+      function actualActive() {
+        return Date.now() - (window.juiceVisitorsUpdatedAt || 0) <= 300000 ? (window.juiceActiveVisitors || 0) : 0;
+      }
+      window.addEventListener('juice:visitors', function (event) {
+        displayed = Math.max(displayed, event.detail);
+        el.textContent = displayed.toLocaleString();
+      });
       el.textContent = displayed.toLocaleString();
 
       // Fast tick (every 1.5-3.5s) - makes it feel alive
@@ -334,7 +341,7 @@
         // Gently pull drift back toward 0
         localDrift *= 0.92;
 
-        var next = Math.max(200, Math.round(target + localDrift));
+        var next = Math.max(200, Math.round(target + localDrift), actualActive());
 
         // Smooth step toward next value (don't jump instantly)
         var diff = next - displayed;
@@ -344,6 +351,7 @@
           displayed += Math.round(diff * 0.4);
         }
 
+        displayed = Math.max(displayed, actualActive());
         el.textContent = displayed.toLocaleString();
 
         // Next tick at a random interval for natural feel
