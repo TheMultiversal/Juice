@@ -112,4 +112,3 @@ test('public counter immediately respects actual traffic above simulated activit
   assert.equal(Number(element.textContent.replace(/\D/g, '')), 100000);
   tick(); assert.ok(Number(element.textContent.replace(/\D/g, '')) >= 100000);
 });
-
