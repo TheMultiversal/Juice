@@ -3,6 +3,10 @@ const compression = require('compression');
 const path = require('path');
 const app = express();
 const port = process.env.PORT || 3000;
+// Render terminates HTTPS one proxy hop in front of this process.
+app.set('trust proxy', 1);
+require('./bots/config'); // Load local .env settings without exposing their values.
+const { createAnalytics } = require('./analytics');
 
 // Gzip compression - cuts JSON payload ~70%
 app.use(compression());
@@ -127,8 +131,17 @@ const ID_ALIASES = {
 
 const CACHE_TTL = 300000; // 5 minutes
 
-app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
+const analytics = createAnalytics({
+  filename: process.env.ANALYTICS_DB_PATH || path.join(__dirname, '.runtime', 'analytics.sqlite'),
+  password: process.env.ADMIN_PASSWORD || '',
+  durableStorage: !process.env.RENDER || !!process.env.ANALYTICS_DB_PATH
+});
+analytics.install(app);
+app.use(express.static(path.join(__dirname, 'public')));
+if (process.env.RENDER && !process.env.ANALYTICS_DB_PATH) {
+  console.warn('Analytics storage is temporary: set ANALYTICS_DB_PATH to a file on an attached persistent disk.');
+}
 
 // list all countries
 app.get('/api/countries', (req, res) => {

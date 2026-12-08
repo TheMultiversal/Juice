@@ -1,0 +1,32 @@
+﻿VISITOR ANALYTICS - DEPLOYMENT NOTES
+
+Current status: implemented and tested locally. Not yet deployed to Render.
+
+The public homepage keeps its simulated baseline. The displayed number is never below the latest measured active-browser count when the count is fresh (five-minute window). The label explains the simulated baseline. The admin dashboard contains measured traffic only.
+
+Local use
+- Node.js 22.13+ is required for the built-in SQLite driver. Node 24.11.1 was used for local validation.
+- Run node server.js, then open http://localhost:3000/admin.
+- Private local sign-in details are in .runtime/admin-access.txt. The password is loaded from .env; both are excluded from git.
+- Run node --test tests/analytics.test.js for the analytics checks.
+
+Render setup required before production
+1. Inspect the existing Juice web service and its current plan/storage. Reuse an attached persistent disk if available. Do not create a paid resource without approval of the stated cost.
+2. If a disk is mounted at /var/data, set ANALYTICS_DB_PATH=/var/data/juice/analytics.sqlite. If a different mount exists, use a file inside that mount. Setting a variable alone does not make storage persistent.
+3. Set ADMIN_PASSWORD to a unique password of at least 16 characters in the service environment. Never commit it or include it in a public deployment log.
+4. Use a supported Node version (22.13 or newer); pin NODE_VERSION if the service currently uses an older version.
+5. Deploy only the analytics change files, preserving unrelated existing data/bot/profile work. npm start continues to run server.js.
+6. Verify /admin redirects to /admin.html; the admin login page loads; unauthenticated /api/admin/analytics returns 401; login works over HTTPS with Secure/HttpOnly cookies; and ordinary page browsing records page views.
+7. Verify a redeploy/restart retains the tracking start time and totals. This is a production persistence check, separate from the local close/reopen test.
+
+Operational details
+- This SQLite implementation is for one Render instance with an attached disk. Multi-instance hosting needs a shared database implementation.
+- Active visitors: unique browser cookies seen during the last five minutes.
+- Visits: new browser or return after 30 minutes of inactivity.
+- Page views: one per document load; heartbeat retries reuse the same page ID.
+- Browsers with Web Locks serialize initial tracking requests across tabs, sharing one cookie.
+- Admin sessions expire after eight hours or a server restart. Sign in again; visitor history remains in the database.
+- No names, emails, IP addresses, full URLs, or query strings are stored. Only random cookie IDs, path names, timestamps, and aggregates are stored.
+- Browser blocking/disabled JavaScript and unrecognized automation affect estimates. Unique browsers do not establish unique people.
+- Tracking starts at deployment. Historical visitor counts cannot be recovered from these files.
+- Render's default filesystem is ephemeral. Without a persistent disk, counts are not durable; the admin dashboard warns when the production database path is unconfigured.

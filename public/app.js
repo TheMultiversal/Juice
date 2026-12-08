@@ -1,4 +1,8 @@
 // Common utilities for all pages
+// Track document views and active browsers on every page using this shared script.
+const visitorScript = document.createElement('script');
+visitorScript.src = '/visitors.js';
+document.head.appendChild(visitorScript);
 
 // ===== DARK MODE =====
 function initDarkMode() {
