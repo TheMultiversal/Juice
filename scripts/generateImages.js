@@ -102,7 +102,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <text x="835" y="415" text-anchor="middle" font-size="15" fill="#8ab4f8" font-family="Arial, Helvetica, sans-serif">People</text>
 
   <!-- Domain -->
-  <text x="370" y="490" font-size="22" fill="#607d8b" font-family="Arial, Helvetica, sans-serif">JewishAccountability.com</text>
+  <text x="370" y="490" font-size="22" fill="#607d8b" font-family="Arial, Helvetica, sans-serif">JewishAccountability.Live</text>
 
   <!-- Est -->
   <text x="370" y="520" font-size="16" fill="#546e7a" font-family="Arial, Helvetica, sans-serif">Est. 2016</text>
